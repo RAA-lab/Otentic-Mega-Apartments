@@ -1,26 +1,21 @@
 # OTENTIC MEGA APARTMENT — Abuja
 
-A mobile-first apartment website and dashboard starter for Otentic Mega Apartment, Apo Resettlement, Abuja.
+Responsive hotel apartment website with a front-end operations dashboard demo.
 
-## Run locally
+## Run
 
-Serve the folder with `python3 -m http.server 4173`, then open `http://localhost:4173/`. The public website links to the staff portal at `/admin.html`.
+Serve the repository root with `python3 -m http.server 4173`, then visit `http://localhost:4173/`.
 
-## Staff authentication — important
+## Admin sign-in setup
 
-The staff portal is gated by Firebase Authentication, but the project has no Firebase project configured yet. To enable sign-in, configure the Firebase web app in `admin-auth.js`, enable Email/Password sign-in, and provision staff accounts through a trusted administrative process. Do not add passwords, login credentials, private keys, or service-account files to this repository—not even under a hidden filename. Passwords must be handled by the identity provider, not stored by this site.
+The dashboard page requires Firebase Email/Password authentication. Configure the web app values in `admin-auth.js`, enable the Email/Password provider in Firebase, and create staff identities through Firebase Console or a trusted administrative service. There is deliberately no public sign-up form and no password file. **Never store passwords, credentials, API private keys, or service-account files in Git—even as hidden files.**
 
-Firebase client configuration is not a password or service secret. It identifies the web app and is visible in the browser. Restrict the Firebase project with appropriate authorized domains, authentication settings, database rules and server-side authorization. The current static dashboard's browser-local data and role display are not secure for real guest or payment information; a backend with enforceable roles is required for production.
+## Current dashboard capabilities and limits
 
-## Current limitations before accepting real bookings
+After successful Firebase sign-in, the dashboard demo supports local room and booking CRUD, booking status actions, a monthly availability view, guest/message lists, manual payment records, promo codes, basic reports, homepage/gallery/review editing, staff directory records, and property settings.
 
-- Booking enquiries are stored in the visitor's browser only; they do not reach reception or reserve inventory.
-- Dashboard data is in localStorage and does not synchronize between devices.
-- Live room availability, payment processing, notifications and role-based permissions require a secure server/database integration.
-- Current room prices and specifications are placeholders; confirm these with management.
-- The small number of Unsplash images on the public site are illustrative, not verified property photographs. Replace them with property-approved images before launch.
-- Verify reviews and amenity details with the property before publication.
+This is not yet a production booking system: data is stored in the signed-in browser's `localStorage`, so it does not synchronize between devices and can be changed by the browser user. The staff directory does not create identity-provider accounts; role labels do not enforce permissions. Do not enter real guest, payment, or staff data until a protected database/API and server-enforced role authorization are connected. Live payment processing, automatic message delivery, and true inventory availability also need integrations.
 
-## Property details supplied
+## Property details
 
-Plot 3541, Apo Resettlement, Zone E Extension (by Arab Street), Abuja. Contact: 0906 536 4434.
+Plot 3541, Apo Resettlement, Zone E Extension (by Arab Street), Abuja. Phone: 0906 536 4434. Confirm rates, amenities and policies with management. Website imagery is illustrative; replace with property-approved photographs before production.
