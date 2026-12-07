@@ -1,15 +1,91 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17261f"><title>Otentic Mega Apartment — Staff Portal</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="enhancements.css"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script><script src="admin-auth.js" defer></script></head>
-<body class="admin-body"><section class="auth-gate" id="authGate"><form class="auth-card" id="loginForm"><a class="brand auth-brand" href="index.html"><span class="brand-mark">OM</span><span><strong>OTENTIC</strong><small>STAFF PORTAL</small></span></a><p class="eyebrow dark">SECURE STAFF ACCESS</p><h1>Welcome back</h1><p>Sign in with an account created for this property.</p><label>Email address<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button" type="submit">Sign in</button><p class="auth-error" id="authError" role="alert"></p><p class="auth-help" id="authHelp">Sign-in setup is required. Ask the administrator to configure Firebase Authentication.</p><a href="index.html">← Return to hotel website</a></form></section>
-<div class="admin-shell" id="adminShell" hidden><aside class="sidebar"><a class="brand brand-sidebar" href="index.html"><span class="brand-mark">OM</span><span><strong>OTENTIC</strong><small>ADMIN</small></span></a><nav class="side-nav" aria-label="Admin navigation"><button class="active" data-page="overview">▦ Overview</button><button data-page="bookings">□ Bookings <b id="pendingCount">0</b></button><button data-page="calendar">▦ Availability</button><button data-page="rooms">⌂ Rooms</button><button data-page="guests">♙ Guests & messages</button><button data-page="payments">₦ Money & reports</button><button data-page="content">◫ Website & reviews</button><button data-page="staff">♧ Staff directory</button><button data-page="settings">⚙ Settings</button></nav><a class="view-site" href="index.html">← View website</a></aside>
-<main class="admin-main"><header class="admin-header"><div><p id="greeting">Property operations</p><h1 id="pageTitle">Overview</h1></div><div class="admin-profile"><button id="notifications" type="button" aria-label="Show latest notifications">♢</button><div><strong id="signedInEmail">Staff</strong><small>Signed in</small></div><button id="signOut" class="sign-out" type="button">Sign out</button></div></header><div class="demo-notice">Dashboard data is saved in this browser only. Connect a protected database and server-enforced staff permissions before entering real guest or payment information.</div>
-<section class="admin-page active" id="overview"><div class="stat-grid"><article><span>Today’s check-ins</span><strong id="todayCheckins">0</strong><small>Arrivals today</small></article><article><span>Today’s check-outs</span><strong id="todayCheckouts">0</strong><small>Departures today</small></article><article><span>Occupied rooms</span><strong id="occupiedRooms">0</strong><small id="totalUnits">Units configured</small></article><article class="money"><span>Payments received today</span><strong id="todayRevenue">₦0</strong><small>This month: <b id="monthRevenue">₦0</b></small></article></div><div class="dashboard-grid"><article class="panel"><div class="panel-head"><h2>Recent bookings</h2><button data-go="bookings">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr></thead><tbody id="recentBookings"></tbody></table></div></article><article class="panel"><div class="panel-head"><h2>Room status</h2></div><div class="room-status-list" id="roomStatusList"></div></article></div><article class="panel notification-panel"><div class="panel-head"><h2>Notifications</h2></div><div id="notificationList"></div></article></section>
-<section class="admin-page" id="bookings"><div class="toolbar"><div class="search-box">⌕ <input id="bookingSearch" placeholder="Search guest or phone" aria-label="Search bookings"></div><button class="button button-small" id="addBooking">+ New booking</button></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Phone</th><th>Room</th><th>Dates</th><th>Deposit / balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingTable"></tbody></table></div></article></section>
-<section class="admin-page" id="calendar"><div class="toolbar"><h2>Room availability</h2><div><button class="button button-small secondary" id="prevMonth" aria-label="Previous month">←</button> <button class="button button-small secondary" id="nextMonth" aria-label="Next month">→</button></div></div><article class="panel"><h3 id="calendarTitle"></h3><div class="calendar-wrap" id="calendarGrid"></div><p class="muted">Availability is based on entries in this browser. Verify availability directly before confirming a stay.</p></article></section>
-<section class="admin-page" id="rooms"><div class="toolbar"><h2>Rooms & apartments</h2><button class="button button-small" id="addRoom">+ Add room</button></div><div class="room-admin-grid" id="roomAdminGrid"></div></section>
-<section class="admin-page" id="guests"><article class="panel"><div class="panel-head"><h2>Guest directory</h2></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Bookings</th><th>Last stay</th></tr></thead><tbody id="guestTable"></tbody></table></div></article><article class="panel"><div class="panel-head"><h2>Website messages</h2></div><div id="messageList"></div></article></section>
-<section class="admin-page" id="payments"><div class="stat-grid compact"><article><span>Deposits received</span><strong id="collectedAmount">₦0</strong></article><article><span>Outstanding balance</span><strong id="pendingAmount">₦0</strong></article><article><span>Promo codes</span><strong id="promoCount">0</strong></article></div><div class="dashboard-grid"><article class="panel"><div class="panel-head"><h2>Payment ledger</h2></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Deposit</th><th>Balance</th><th>Payment action</th></tr></thead><tbody id="paymentTable"></tbody></table></div></article><article class="panel"><h2>Discount codes</h2><form id="promoForm" class="promo-card"><label>Code<input name="code" placeholder="WEEKEND10" required></label><label>Discount (%)<input name="discount" type="number" min="1" max="100" required></label><button class="button button-small">Create promo</button></form><div id="promoList"></div></article></div><article class="panel"><h2>Reports</h2><div id="reportList"></div></article></section>
-<section class="admin-page" id="content"><div class="dashboard-grid"><article class="panel settings-panel"><h2>Homepage content</h2><label>Welcome heading<input id="contentHeading"></label><label>Offer / callout<textarea id="contentOffer"></textarea></label><label>Banner photo<input id="bannerFile" type="file" accept="image/*"></label><button class="button button-small" id="saveContent">Save website content</button></article><article class="panel settings-panel"><h2>Gallery</h2><label>Upload photos<input id="galleryFiles" type="file" accept="image/*" multiple></label><div id="galleryPreviews" class="gallery-previews"></div><button class="button button-small secondary" id="clearGallery">Clear gallery</button></article></div><article class="panel"><div class="panel-head"><h2>Reviews</h2><button class="button button-small" id="addReview">+ Add review</button></div><p class="muted">Only add genuine reviews with the reviewer’s permission. Moderation here is a local demo.</p><div id="reviewList"></div></article></section>
-<section class="admin-page" id="staff"><article class="panel"><div class="panel-head"><h2>Staff directory</h2><button class="button button-small" id="addStaff">+ Add staff record</button></div><p class="muted">This directory does not create login accounts or enforce permissions. Create accounts with Firebase and enforce role access on a server before production.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Notes</th><th></th></tr></thead><tbody id="staffTable"></tbody></table></div></article></section>
-<section class="admin-page" id="settings"><article class="panel settings-panel"><h2>Property settings</h2><div class="settings-grid"><label>Property name<input id="settingName"></label><label>Phone<input id="settingPhone"></label><label>Address<textarea id="settingAddress"></textarea></label><label>Check-in time<input id="checkinTime" type="time"></label><label>Check-out time<input id="checkoutTime" type="time"></label><label>Cancellation policy<textarea id="cancelPolicy"></textarea></label><label>Deposit policy<textarea id="depositPolicy"></textarea></label><label>Pet policy<textarea id="petPolicy"></textarea></label></div><button class="button button-small" id="saveSettings">Save settings</button></article></section>
-</main></div><dialog id="adminDialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="adminDialogContent"></div></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Otentic Mega Apartment — Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enhancements.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+      <a class="brand brand-sidebar" href="index.html"><span class="brand-mark">OM</span><span><strong>OTENTIC</strong><small>ADMIN</small></span></a>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="active" data-page="overview">▦ Overview</button>
+        <button data-page="bookings">□ Bookings <b id="pendingCount">0</b></button>
+        <button data-page="calendar">▦ Availability</button>
+        <button data-page="rooms">⌂ Rooms</button>
+        <button data-page="guests">♙ Guests &amp; messages</button>
+        <button data-page="payments">₦ Money &amp; reports</button>
+        <button data-page="content">◫ Website &amp; reviews</button>
+        <button data-page="staff">♧ Staff directory</button>
+        <button data-page="settings">⚙ Settings</button>
+      </nav>
+      <a class="view-site" href="index.html">← View website</a>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div><p id="greeting">Property operations</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="admin-profile"><button id="notifications" type="button" aria-label="Show notifications">♢</button><div><strong>Manager</strong><small>Demo dashboard</small></div></div>
+      </header>
+
+      <div class="demo-notice">Browser demo: changes are stored locally on this device. Add a secure backend before using real guest or payment data.</div>
+
+      <section class="admin-page active" id="overview">
+        <div class="stat-grid">
+          <article><span>Today's check-ins</span><strong id="todayCheckins">0</strong><small>Arrivals today</small></article>
+          <article><span>Today's check-outs</span><strong id="todayCheckouts">0</strong><small>Departures today</small></article>
+          <article><span>Occupied rooms</span><strong id="occupiedRooms">0</strong><small id="totalUnits">Units configured</small></article>
+          <article class="money"><span>Payments received today</span><strong id="todayRevenue">₦0</strong><small>This month: <b id="monthRevenue">₦0</b></small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><h2>Recent bookings</h2><button data-go="bookings">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr></thead><tbody id="recentBookings"></tbody></table></div></article>
+          <article class="panel"><div class="panel-head"><h2>Room status</h2></div><div class="room-status-list" id="roomStatusList"></div></article>
+        </div>
+        <article class="panel notification-panel"><div class="panel-head"><h2>Notifications</h2></div><div id="notificationList"></div></article>
+      </section>
+
+      <section class="admin-page" id="bookings">
+        <div class="toolbar"><div class="search-box">⌕ <input id="bookingSearch" placeholder="Search guest or phone" aria-label="Search bookings"></div><button class="button button-small" id="addBooking">+ New booking</button></div>
+        <article class="panel"><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Phone</th><th>Room</th><th>Dates</th><th>Deposit / balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookingTable"></tbody></table></div></article>
+      </section>
+
+      <section class="admin-page" id="calendar">
+        <div class="toolbar"><h2>Room availability</h2><div><button class="button button-small secondary" id="prevMonth" aria-label="Previous month">←</button> <button class="button button-small secondary" id="nextMonth" aria-label="Next month">→</button></div></div>
+        <article class="panel"><h3 id="calendarTitle"></h3><div class="calendar-wrap" id="calendarGrid"></div><p class="muted">Availability is based on entries in this browser.</p></article>
+      </section>
+
+      <section class="admin-page" id="rooms"><div class="toolbar"><h2>Rooms &amp; apartments</h2><button class="button button-small" id="addRoom">+ Add room</button></div><div class="room-admin-grid" id="roomAdminGrid"></div></section>
+
+      <section class="admin-page" id="guests">
+        <article class="panel"><div class="panel-head"><h2>Guest directory</h2></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Bookings</th><th>Last stay</th></tr></thead><tbody id="guestTable"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><h2>Website messages</h2></div><div id="messageList"></div></article>
+      </section>
+
+      <section class="admin-page" id="payments">
+        <div class="stat-grid compact"><article><span>Deposits received</span><strong id="collectedAmount">₦0</strong></article><article><span>Outstanding balance</span><strong id="pendingAmount">₦0</strong></article><article><span>Promo codes</span><strong id="promoCount">0</strong></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-head"><h2>Payment ledger</h2></div><div class="table-wrap"><table><thead><tr><th>Guest</th><th>Deposit</th><th>Balance</th><th>Payment action</th></tr></thead><tbody id="paymentTable"></tbody></table></div></article><article class="panel"><h2>Discount codes</h2><form id="promoForm" class="promo-card"><label>Code<input name="code" placeholder="WEEKEND10" required></label><label>Discount (%)<input name="discount" type="number" min="1" max="100" required></label><button class="button button-small">Create promo</button></form><div id="promoList"></div></article></div>
+        <article class="panel"><h2>Reports</h2><div id="reportList"></div></article>
+      </section>
+
+      <section class="admin-page" id="content">
+        <div class="dashboard-grid"><article class="panel settings-panel"><h2>Homepage content</h2><label>Welcome heading<input id="contentHeading"></label><label>Offer / callout<textarea id="contentOffer"></textarea></label><label>Banner photo<input id="bannerFile" type="file" accept="image/*"></label><button class="button button-small" id="saveContent">Save website content</button></article><article class="panel settings-panel"><h2>Gallery</h2><label>Upload photos<input id="galleryFiles" type="file" accept="image/*" multiple></label><div id="galleryPreviews" class="gallery-previews"></div><button class="button button-small secondary" id="clearGallery">Clear gallery</button></article></div>
+        <article class="panel"><div class="panel-head"><h2>Reviews</h2><button class="button button-small" id="addReview">+ Add review</button></div><div id="reviewList"></div></article>
+      </section>
+
+      <section class="admin-page" id="staff">
+        <article class="panel"><div class="panel-head"><h2>Staff directory</h2><button class="button button-small" id="addStaff">+ Add staff record</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Financial access</th><th></th></tr></thead><tbody id="staffTable"></tbody></table></div></article>
+      </section>
+
+      <section class="admin-page" id="settings">
+        <article class="panel settings-panel"><h2>Property settings</h2><div class="settings-grid"><label>Property name<input id="settingName"></label><label>Phone<input id="settingPhone"></label><label>Address<textarea id="settingAddress"></textarea></label><label>Check-in time<input id="checkinTime" type="time"></label><label>Check-out time<input id="checkoutTime" type="time"></label><label>Cancellation policy<textarea id="cancelPolicy"></textarea></label><label>Deposit policy<textarea id="depositPolicy"></textarea></label><label>Pet policy<textarea id="petPolicy"></textarea></label></div><button class="button button-small" id="saveSettings">Save settings</button></article>
+      </section>
+    </main>
+  </div>
+  <dialog id="adminDialog"><button class="dialog-close" type="button" aria-label="Close">×</button><div id="adminDialogContent"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
