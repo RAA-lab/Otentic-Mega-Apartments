@@ -1,9 +1,19 @@
-/* Firebase Authentication gate. Replace firebaseConfig values with your Firebase web app config.
-   Create staff accounts in Firebase Console; this page deliberately has no public sign-up flow. */
+/* Firebase Authentication gate. Credentials must never be saved in this source file or a hidden repository file.
+   Configure a Firebase web app here (client config is public), and create staff accounts through a trusted admin workflow. */
 const firebaseConfig={apiKey:'',authDomain:'',projectId:'',appId:''};
-function startAdmin(){const gate=document.getElementById('authGate'),shell=document.getElementById('adminShell'),form=document.getElementById('loginForm'),error=document.getElementById('authError'),help=document.getElementById('authHelp');const configured=Object.values(firebaseConfig).every(Boolean);
- if(!configured||!window.firebase){help.textContent='Authentication is not configured yet. Add the Firebase web app settings in admin-auth.js, enable Email/Password sign-in, and create staff accounts in Firebase Console.';form.querySelector('button[type=submit]').disabled=true;return}
- try{firebase.initializeApp(firebaseConfig)}catch(e){error.textContent='Unable to initialize staff authentication.';return}
- const auth=firebase.auth();form.addEventListener('submit',async e=>{e.preventDefault();error.textContent='';const submit=form.querySelector('button[type=submit]');submit.disabled=true;try{await auth.signInWithEmailAndPassword(form.elements.email.value.trim(),form.elements.password.value)}catch(err){error.textContent='Sign-in failed. Check your credentials or contact the property manager.'}finally{submit.disabled=false}});
- auth.onAuthStateChanged(user=>{if(user){gate.hidden=true;shell.hidden=false;document.getElementById('signedInEmail').textContent=user.email||'Staff';if(!document.querySelector('script[data-admin-app]')){const s=document.createElement('script');s.src='admin.js';s.defer=true;s.dataset.adminApp='true';document.body.appendChild(s)}}else{shell.hidden=true;gate.hidden=false}});document.getElementById('signOut').addEventListener('click',()=>auth.signOut());}
+function startAdmin(){
+ const gate=document.getElementById('authGate'),shell=document.getElementById('adminShell'),form=document.getElementById('loginForm'),error=document.getElementById('authError'),help=document.getElementById('authHelp');
+ const submit=form.querySelector('button[type="submit"]');
+ const configured=Object.values(firebaseConfig).every(value=>typeof value==='string'&&value.trim().length>0);
+ if(!configured||!window.firebase){help.textContent='Staff sign-in is not configured yet. Add the Firebase web app configuration to admin-auth.js, enable Email/Password sign-in, and create staff accounts in Firebase. Never store passwords in this repository.';submit.disabled=true;return}
+ try{firebase.initializeApp(firebaseConfig)}catch(errorValue){error.textContent='Could not initialize authentication. Check the Firebase web app configuration.';submit.disabled=true;return}
+ const auth=firebase.auth();
+ form.addEventListener('submit',async event=>{event.preventDefault();error.textContent='';submit.disabled=true;try{await auth.signInWithEmailAndPassword(form.elements.email.value.trim(),form.elements.password.value)}catch{error.textContent='Sign-in failed. Check your details or contact the property manager.'}finally{submit.disabled=false}});
+ auth.onAuthStateChanged(user=>{
+   if(!user){shell.hidden=true;gate.hidden=false;return}
+   gate.hidden=true;shell.hidden=false;document.getElementById('signedInEmail').textContent=user.email||'Staff';
+   if(!document.querySelector('script[data-admin-app]')){const script=document.createElement('script');script.src='admin.js';script.dataset.adminApp='true';document.body.appendChild(script)}
+ });
+ document.getElementById('signOut').addEventListener('click',()=>auth.signOut());
+}
 document.addEventListener('DOMContentLoaded',startAdmin);

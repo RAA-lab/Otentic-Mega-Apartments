@@ -1,25 +1,26 @@
 # OTENTIC MEGA APARTMENT — Abuja
 
-A mobile-first property website and browser-based dashboard starter for Otentic Mega Apartment, Apo Resettlement, Abuja.
+A mobile-first apartment website and dashboard starter for Otentic Mega Apartment, Apo Resettlement, Abuja.
 
 ## Run locally
 
-Serve the folder with `python3 -m http.server 4173`, then open `http://localhost:4173/`. The staff portal is linked from the public website footer at `/admin.html`.
+Serve the folder with `python3 -m http.server 4173`, then open `http://localhost:4173/`. The public website links to the staff portal at `/admin.html`.
 
-## Staff sign-in setup
+## Staff authentication — important
 
-The admin portal uses Firebase Authentication (Email/Password) as its sign-in gate. To enable it, create a Firebase project and web app, enable Email/Password sign-in, create staff accounts in Firebase Console, add the Firebase web app configuration to `admin-auth.js`, and authorize the hosted domain. There is no public sign-up form.
+The staff portal is gated by Firebase Authentication, but the project has no Firebase project configured yet. To enable sign-in, configure the Firebase web app in `admin-auth.js`, enable Email/Password sign-in, and provision staff accounts through a trusted administrative process. Do not add passwords, login credentials, private keys, or service-account files to this repository—not even under a hidden filename. Passwords must be handled by the identity provider, not stored by this site.
 
-Firebase web configuration is public client configuration. Never put service-account credentials in client files or this repository.
+Firebase client configuration is not a password or service secret. It identifies the web app and is visible in the browser. Restrict the Firebase project with appropriate authorized domains, authentication settings, database rules and server-side authorization. The current static dashboard's browser-local data and role display are not secure for real guest or payment information; a backend with enforceable roles is required for production.
 
-## Production readiness and honest scope
+## Current limitations before accepting real bookings
 
-The public booking flow currently saves enquiries in the visitor's browser only. It does not notify the hotel or reserve inventory. The dashboard's records use browser `localStorage`, do not synchronize across devices and do not have server-enforced staff roles. Do not enter real guest, payment or staff data until a protected database and authorization rules are connected.
-
-Before taking live bookings, integrate server-side availability, a secure database, staff roles/permissions, transactional notifications, and a compliant payment provider. Confirm prices, room specifications, policies and amenities with management. The current gallery imagery is illustrative—not property photography—and should be replaced with images approved by the property. Google rating information shown on the site was provided as 4.5 from 10 reviews; verify it before launch.
+- Booking enquiries are stored in the visitor's browser only; they do not reach reception or reserve inventory.
+- Dashboard data is in localStorage and does not synchronize between devices.
+- Live room availability, payment processing, notifications and role-based permissions require a secure server/database integration.
+- Current room prices and specifications are placeholders; confirm these with management.
+- The small number of Unsplash images on the public site are illustrative, not verified property photographs. Replace them with property-approved images before launch.
+- Verify reviews and amenity details with the property before publication.
 
 ## Property details supplied
 
-- Plot 3541, Apo Resettlement, Zone E Extension (by Arab Street), Abuja
-- Phone: 0906 536 4434
-- Listed facilities include power backup, Wi-Fi, air conditioning, kitchen/bar area, TV, washer, parking and laundry. Confirm details and policies with management.
+Plot 3541, Apo Resettlement, Zone E Extension (by Arab Street), Abuja. Contact: 0906 536 4434.
