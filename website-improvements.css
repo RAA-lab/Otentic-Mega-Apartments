@@ -1,0 +1,49 @@
+/* Final presentation improvements for the guest website. */
+.hero { overflow:hidden; }
+.hero-image { background-position:center 58%; }
+.hero-proof { gap:10px; }
+.rating-chip { white-space:nowrap; }
+.booking-bar { backdrop-filter:blur(10px); }
+.room-grid { align-items:stretch; }
+.room-card { height:100%; }
+.room-image { background-position:center; }
+.gallery-grid { isolation:isolate; }
+.gallery-item { min-height:220px; background-repeat:no-repeat; background-position:center; background-size:cover; }
+.gallery-large { min-height:220px; }
+.gallery-item span { text-shadow:0 2px 12px rgba(0,0,0,.35); }
+.location-section iframe { min-height:420px; }
+.faq-list details { scroll-margin-top:100px; }
+.faq-list summary { list-style:none; display:flex; justify-content:space-between; align-items:center; }
+.faq-list summary::-webkit-details-marker { display:none; }
+.faq-list summary::after { content:"+"; font-size:20px; font-weight:400; }
+.faq-list details[open] summary::after { content:"−"; }
+.dialog-close { z-index:2; }
+#imageDialog { max-width:min(1000px,calc(100vw - 24px)); }
+#imageDialog img { max-height:88vh; object-fit:contain; background:#111; }
+
+@media (min-width:901px) {
+  .hero-copy { max-width:520px; }
+  .gallery-grid { grid-template-rows:repeat(2,minmax(210px,1fr)); }
+}
+
+@media (max-width:900px) {
+  .header-actions { margin-left:auto; }
+  .header-whatsapp { display:none; }
+  .booking-bar { bottom:-136px; }
+  .trust-strip { padding-top:170px; }
+  .location-section iframe { min-height:340px; }
+}
+
+@media (max-width:600px) {
+  .topbar { position:relative; }
+  .header-actions .button { display:none; }
+  .hero-proof { flex-wrap:wrap; }
+  .booking-bar { left:12px; right:12px; bottom:-190px; height:auto; padding:10px; }
+  .booking-bar label { height:54px; }
+  .booking-bar .button { height:54px; }
+  .trust-strip { padding-top:220px; }
+  .gallery-item, .gallery-large { min-height:170px; }
+  .location-section iframe { min-height:280px; }
+  .whatsapp-prominent b { display:none; }
+  .whatsapp-prominent { width:52px; height:52px; justify-content:center; padding:0; border-radius:50%; }
+}
